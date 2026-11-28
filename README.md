@@ -26,40 +26,47 @@ A zero-dependency, silent Windows launcher for **Google Antigravity** and **Clau
 
 ## 快速开始 / Quick Start
 
-### 1. 安装快捷方式
+### 1. 下载并解压
 
-在项目目录下打开 PowerShell 运行：
+1. 前往本仓库的 [Releases](https://github.com/1045736339-a11y/ai-desktop-proxy-launcher/releases) 页面下载最新的 **`Source code (zip)`**（或点击仓库首页右上角绿色 **`<> Code` → `Download ZIP`**）。
+2. 将压缩包**完整解压**到本地任意目录（例如 `D:\ai-desktop-proxy-launcher`）。注意：**不要**直接在压缩软件预览窗口中双击运行脚本。
+
+### 2. 运行安装脚本
+
+打开解压后的文件夹，在空白处 **右键 → 在终端中打开**（或在文件夹地址栏输入 `powershell` 后按回车），运行：
 
 ```powershell
 # 自动检测并同时为 Antigravity 和 Claude Desktop 创建免 TUN 快捷方式
-.\install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 # 或仅安装其中一个
-.\install.ps1 -App Antigravity
-.\install.ps1 -App Claude
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -App Antigravity
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -App Claude
 
 # 如果安装在自定义路径
-.\install.ps1 -App Antigravity -CustomPath "D:\Apps\antigravity\Antigravity.exe"
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -App Antigravity -CustomPath "D:\Apps\antigravity\Antigravity.exe"
 ```
 
-> 安装脚本会在 `%LOCALAPPDATA%\Programs\ai-desktop-proxy-launcher\` 放置 `launch-with-proxy.vbs`，并在桌面和开始菜单生成保留原版图标的快捷方式，同时自动执行 `--dry-run` 验证。
+> 加上 `-ExecutionPolicy Bypass` 是为了避免 Windows 默认 PowerShell 执行策略拦截本地脚本；安装脚本会在 `%LOCALAPPDATA%\Programs\ai-desktop-proxy-launcher\` 放置 `launch-with-proxy.vbs`，并在桌面和开始菜单生成保留原版图标的快捷方式，同时自动执行 `--dry-run` 验证。安装完成后，解压的源码目录可按需保留（便于日后卸载）或删除。
 
-### 2. 使用方式
+### 3. 使用方式
 1. 在代理客户端（如 FlClash）中**关闭 TUN 模式**，保持 **系统代理** 开启。
 2. **完全退出**当前正在运行的 Antigravity / Claude 进程（检查右下角托盘或任务管理器，确保无残留旧进程，因为环境变量只在新建进程时继承）。
 3. 双击桌面的 **Antigravity (No-TUN)** 或 **Claude (No-TUN)** 启动；确认正常后可右键固定到任务栏。
 
-### 3. 配套 Clash / FlClash 覆写脚本（推荐用于 Claude & Codex）
+### 4. 配套 Clash / FlClash 覆写脚本（推荐用于 Claude & Codex）
 
 如果使用 Claude Desktop 或 Codex CLI 仍遇到「非支持地区」或分流混乱：
-1. 打开 [clash/ai-routing-override.js](clash/ai-routing-override.js)，将顶部的 `CLAUDE_GROUP`、`OPENAI_GROUP`、`FALLBACK_GROUP` 改成你订阅里对应的策略组名称。
+1. 打开解压目录中的 [clash/ai-routing-override.js](clash/ai-routing-override.js)，将顶部的 `CLAUDE_GROUP`、`OPENAI_GROUP`、`FALLBACK_GROUP` 改成你订阅里对应的策略组名称。
 2. 在 FlClash（**配置 → 扩展 → 脚本**）或 Clash Verge Rev 中新建覆写脚本并粘贴保存，重载配置。
 3. 在代理页为 `Claude` / `OpenAI` 策略组选择**固定支持地区节点**（如美国/日本/英国固定 IP，避免香港及频繁切换节点的自动测速组）。
 
-### 4. 卸载 / Uninstall
+### 5. 卸载 / Uninstall
+
+在解压后的目录中打开终端运行：
 
 ```powershell
-.\uninstall.ps1
+powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 ```
 
 仅删除 `%LOCALAPPDATA%\Programs\ai-desktop-proxy-launcher` 与对应快捷方式，不留任何注册表或环境变量残留。
